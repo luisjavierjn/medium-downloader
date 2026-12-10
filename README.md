@@ -58,7 +58,7 @@ Build outputs:
 
 After rebuilding an installed unpacked extension, click its **Reload** button on `chrome://extensions`. Generated files and personal article downloads are excluded from version control.
 
-The local version was tested with three articles in the owner's signed-in Chrome session: eight legacy code blocks in the first, 16 code blocks plus 20 images in the second, and 10 code blocks plus 12 images in a third article opened through Medium's own navigation. All exported code blocks matched the rendered source text, and all image files and local references were checked. See the [validation record](docs/validation.md) for evidence and remaining checks. Direct rendering in Obsidian and GitHub is still pending.
+The local version was tested with three articles in the owner's signed-in Chrome session: eight legacy code blocks in the first, 16 code blocks plus 20 images in the second, and 10 code blocks plus 12 images in a third article opened through Medium's own navigation. All exported code blocks matched the rendered source text, and all image files and local references were checked. Detailed validation notes are kept locally in `analysis/validation.md`, excluded from version control. Direct rendering in Obsidian and GitHub is still pending.
 
 ## Permissions and privacy
 
