@@ -1,6 +1,6 @@
 # Chrome Web Store listing — English
 
-Copy the field contents below into the developer dashboard. URLs marked planned must be published and checked before submission.
+Copy the field contents below into the developer dashboard. The public source repository is confirmed. The homepage, support and privacy URLs remain planned and must be published and checked before submission.
 
 ## Name (from manifest)
 
@@ -39,13 +39,18 @@ Independent project by luisjavierjn. Not affiliated with or endorsed by Medium o
 Support: ciudadtecnologica@yahoo.com
 Optional donations: https://ko-fi.com/luisjavierjn
 
-## URLs — planned, not yet published
+## Public source repository
+
+https://github.com/luisjavierjn/medium-downloader
+
+Confirmed public on December 10, 2026. Default branch: master.
+
+## Homepage and privacy URLs — planned, not yet published
 
 - Homepage / support: https://luisjavierjn.github.io/medium-downloader/
 - Privacy: https://luisjavierjn.github.io/medium-downloader/privacy.html
-- Source repository: https://github.com/luisjavierjn/medium-downloader
 
-Do not submit these URLs until the repository and Pages site exist and are accessible without signing in.
+The privacy URL returned HTTP 404 on December 10, 2026. Do not submit the Pages URLs until the site is deployed and accessible without signing in.
 
 ## Graphics
 

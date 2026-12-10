@@ -24,7 +24,9 @@ async function collect(directory, target) {
 for (const path of ['AGENTS.md', 'LICENSE', 'README.md', '.gitignore', 'package.json', 'package-lock.json', 'tsconfig.json']) {
   source[path] = new Uint8Array(await readFile(path));
 }
-for (const directory of ['.github', 'src', 'scripts', 'public', 'tests', 'docs', 'store']) await collect(directory, source);
+for (const directory of ['src', 'scripts', 'public', 'tests', 'docs', 'store']) await collect(directory, source);
+// GitHub-specific configuration is optional in a source checkout.
+try { await collect('.github', source); } catch (error) { if (error.code !== 'ENOENT') throw error; }
 for (const directory of ['docs', 'store']) await collect(directory, kit);
 kit['LICENSE'] = new Uint8Array(await readFile('LICENSE'));
 await writeFile('dist/medium-downloader-source.zip', zipSync(source, { level: 6 }));

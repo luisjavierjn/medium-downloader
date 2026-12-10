@@ -1,6 +1,6 @@
 # Publicación en Chrome Web Store
 
-Estado: preparación local. No se ha accedido a cuentas, pagado tasas, publicado el repositorio ni enviado la extensión a revisión en esta fase. Contacto público confirmado: ciudadtecnologica@yahoo.com. Titular: luisjavierjn. Ko-fi: https://ko-fi.com/luisjavierjn.
+Estado: kit preparado localmente y [repositorio público confirmado](https://github.com/luisjavierjn/medium-downloader), con rama principal `master`. No se ha enviado la extensión a revisión. Contacto público confirmado: ciudadtecnologica@yahoo.com. Titular: luisjavierjn. Ko-fi: https://ko-fi.com/luisjavierjn.
 
 ## Archivos
 
@@ -10,7 +10,7 @@ Estado: preparación local. No se ha accedido a cuentas, pagado tasas, publicado
 - `store/privacy-practices.md`: propósito, permisos y declaraciones de datos.
 - `store/reviewer-instructions.md`: instrucciones para revisores, sin credenciales.
 - `docs/`: página de soporte y política de privacidad listas para alojamiento estático.
-- `dist/medium-downloader-source.zip`: código fuente para crear el repositorio público, no para subir como extensión.
+- `dist/medium-downloader-source.zip`: copia del código fuente para el repositorio público, no para subir como extensión.
 - `dist/medium-downloader-publication-kit.zip`: documentación, web y materiales gráficos. No subir como extensión.
 - `dist/SHA256SUMS.txt`: integridad de los paquetes anteriores.
 
@@ -27,14 +27,16 @@ El asistente no manipulará tu Chrome ni tus cuentas para estos pasos.
 
 ## 2. Publicar código y política de privacidad
 
-Crea tú el repositorio público `luisjavierjn/medium-downloader` en GitHub. Sube el código fuente del proyecto; conserva MIT, package-lock.json y .github/FUNDING.yml. No subas node_modules, artículos personales ni dist. El archivo de fuentes contiene solo rutas explícitamente seleccionadas del proyecto.
+El repositorio público ya existe: https://github.com/luisjavierjn/medium-downloader. Su rama principal es `master` y el remoto local `origin` ya apunta a él.
 
-En el repositorio, ve a **Settings → Pages → Deploy from a branch → main → /docs → Save**. Si usas otra rama, selecciónala. Espera al despliegue y abre sin iniciar sesión:
+Sube los cambios locales, incluyendo `docs/index.html`, `docs/privacy.html`, `docs/site.css` y `docs/.nojekyll`. `docs/` está incluido en el repositorio; la investigación interna se conserva en `analysis/`, excluido mediante `.gitignore`. Conserva MIT y package-lock.json. Si añades .github/FUNDING.yml para el botón Sponsor, su contenido debe ser `ko_fi: luisjavierjn`. No subas node_modules, artículos personales ni dist. El archivo de fuentes contiene solo rutas explícitamente seleccionadas del proyecto.
+
+En el repositorio, ve a **Settings → Pages → Deploy from a branch → master → /docs → Save**. Si usas otra rama, selecciónala. Espera al despliegue y abre sin iniciar sesión:
 
 - https://luisjavierjn.github.io/medium-downloader/
 - https://luisjavierjn.github.io/medium-downloader/privacy.html
 
-Son **URLs previstas**, no enlaces ya publicados. No las pegues como enlaces operativos en la tienda hasta comprobarlas. Puedes alojar docs/ en otro servicio HTTPS y usar sus URLs reales. La política no necesita estar dentro de Chrome para poder leerse.
+Son **URLs previstas**, no enlaces ya publicados. La URL de privacidad devolvió HTTP 404 al comprobarla el 10 de diciembre de 2026. No las pegues como enlaces operativos en la tienda hasta comprobarlas. Puedes alojar docs/ en otro servicio HTTPS y usar sus URLs reales. La política no necesita estar dentro de Chrome para poder leerse.
 
 ## 3. Cuenta del desarrollador — a tu cargo
 

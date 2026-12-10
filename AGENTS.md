@@ -59,7 +59,7 @@ Separar responsabilidades y mantener las dependencias dirigidas hacia un núcleo
 
 ## Extracción y fidelidad
 
-- Consultar [la investigación y el catálogo de traducción](docs/medium-to-markdown.md) antes de implementar el extractor o el conversor. Distinguir las observaciones verificadas de las reglas propuestas.
+- Consultar [la investigación y el catálogo de traducción](analysis/medium-to-markdown.md) antes de implementar el extractor o el conversor. Distinguir las observaciones verificadas de las reglas propuestas.
 - Usar el DOM como autoridad sobre contenido accesible, jerarquía y agrupación; enriquecerlo con datos estructurados del artículo cuando existan, manteniendo una alternativa que funcione sin Apollo. No depender de consultas GraphQL internas para la primera versión.
 - Normalizar los tipos internos según su contexto: `H3` puede representar el título y varios fragmentos `PRE` pueden pertenecer a un único bloque de código. No convertir los tipos con sustituciones literales sin reconciliarlos con el documento.
 - Preferir la semántica y la estructura del documento a clases CSS generadas o selectores frágiles.

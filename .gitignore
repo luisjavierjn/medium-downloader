@@ -4,4 +4,4 @@ artifacts/
 coverage/
 *.tsbuildinfo
 .DS_Store
-docs/
+analysis/

@@ -1,5 +1,7 @@
 # Medium Downloader
 
+[Public source repository](https://github.com/luisjavierjn/medium-downloader).
+
 A free Chrome extension that saves the Medium article you are reading as a ZIP containing Markdown, local images, and supported files displayed inside the article. Ordinary links keep their original names and destinations; their targets are not downloaded, regardless of file extension. Articles stay in their original language; the extension interface is in English.
 
 The first local version targets Chrome. The conversion and packaging modules are independent of browser APIs so Edge and Firefox adapters can be added later. Those browsers have not been validated.
@@ -86,7 +88,7 @@ npm run release
 
 This runs the checks, builds the extension, generates store graphics with an isolated headless Chrome profile, and packages the source and publication kit. It requires a local Chrome/Chromium executable (`google-chrome` by default; override `STORE_SCREENSHOT_BROWSER` if needed). It does not access an existing browser session or publish anything.
 
-Upload only `dist/medium-downloader-chrome.zip` as the extension. The separate `dist/medium-downloader-publication-kit.zip` contains listing copy, permission disclosures, privacy/support pages and graphics. `dist/medium-downloader-source.zip` contains allowlisted project sources for the public repository. `dist/SHA256SUMS.txt` records package checksums. The planned GitHub Pages URLs are not live until the owner creates the repository and enables Pages. Follow the [publication checklist](store/release-checklist.md).
+Upload only `dist/medium-downloader-chrome.zip` as the extension. The separate `dist/medium-downloader-publication-kit.zip` contains listing copy, permission disclosures, privacy/support pages and graphics. `dist/medium-downloader-source.zip` contains allowlisted project sources for the public repository. `dist/SHA256SUMS.txt` records package checksums. The public repository is [luisjavierjn/medium-downloader](https://github.com/luisjavierjn/medium-downloader), with `master` as its default branch. The planned GitHub Pages privacy URL returned HTTP 404 when checked on December 10, 2026. Publish the public pages from `master` → `/docs` and verify the resulting URLs before store submission. Follow the [publication checklist](store/release-checklist.md).
 
 ## Limits of this version
 
@@ -112,13 +114,13 @@ Upload only `dist/medium-downloader-chrome.zip` as the extension. The separate `
 | `src/ui` | English popup with article information, export progress, privacy, contact and optional donations. |
 | `tests` | Synthetic article fixtures and behavior tests. |
 
-The extraction function is self-contained because Chrome serializes it into the article's page context. Browser APIs remain in the browser adapter. See [the translation research](docs/medium-to-markdown.md) for the observed Medium block model and mapping rules.
+The extraction function is self-contained because Chrome serializes it into the article's page context. Browser APIs remain in the browser adapter. See [the translation research](analysis/medium-to-markdown.md) for the observed Medium block model and mapping rules.
 
 ## Support the project
 
 The extension is free to use. If you find it useful, you can [support this project on Ko-fi](https://ko-fi.com/luisjavierjn). Donations are always optional.
 
-The same support link is available discreetly in the extension panel and configured in `.github/FUNDING.yml` for GitHub's Sponsor button.
+The same support link is available discreetly in the extension panel. GitHub's Sponsor button can optionally use a `.github/FUNDING.yml` file containing `ko_fi: luisjavierjn`.
 
 ## License
 
