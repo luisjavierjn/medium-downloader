@@ -114,7 +114,7 @@ Upload only `dist/medium-downloader-chrome.zip` as the extension. The separate `
 | `src/ui` | English popup with article information, export progress, privacy, contact and optional donations. |
 | `tests` | Synthetic article fixtures and behavior tests. |
 
-The extraction function is self-contained because Chrome serializes it into the article's page context. Browser APIs remain in the browser adapter. See [the translation research](analysis/medium-to-markdown.md) for the observed Medium block model and mapping rules.
+The extraction function is self-contained because Chrome serializes it into the article's page context. Browser APIs remain in the browser adapter.
 
 ## Support the project
 
