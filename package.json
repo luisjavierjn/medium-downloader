@@ -1,0 +1,29 @@
+{
+  "name": "medium-downloader",
+  "version": "0.1.1",
+  "private": true,
+  "description": "Export a Medium article to an offline Markdown ZIP.",
+  "license": "MIT",
+  "author": "luisjavierjn",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts",
+    "check": "npm run typecheck && npm test && npm run build",
+    "store:assets": "tsx scripts/store-assets.ts",
+    "release": "npm run check && npm run store:assets && node scripts/package-release.mjs"
+  },
+  "dependencies": {
+    "fflate": "^0.8.4"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.1.43",
+    "@types/jsdom": "^21.1.7",
+    "@types/node": "^22.20.7",
+    "esbuild": "^0.25.12",
+    "jsdom": "^26.1.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
+  }
+}

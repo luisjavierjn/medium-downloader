@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Medium Downloader</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <header><span class="brand" aria-hidden="true">M↓</span><div><h1>Medium Downloader</h1><p>Your reading, saved locally.</p></div></header>
+    <main>
+      <section class="article-card" aria-label="Current article"><span class="eyebrow">CURRENT ARTICLE</span><h2 id="title">Reading this tab…</h2><p id="details"></p></section>
+      <button id="download" type="button" disabled>Download ZIP <span aria-hidden="true">↓</span></button>
+      <section class="result" aria-live="polite" aria-atomic="true"><p id="status">Preparing…</p><progress id="progress" max="100" value="0" hidden></progress><p id="error" role="alert" hidden></p><details id="warnings" hidden><summary id="warning-count">Export notes</summary><ul id="warning-list"></ul></details></section>
+    </main>
+    <footer><span>Markdown + local assets · v__VERSION__</span><nav aria-label="Project links"><a href="privacy.html" target="_blank" rel="noopener noreferrer">Privacy</a> · <a href="mailto:ciudadtecnologica@yahoo.com">Contact</a></nav><a id="donation" target="_blank" rel="noopener noreferrer" hidden>Support this project</a></footer>
+    <script src="popup.js" type="module"></script>
+  </body>
+</html>
