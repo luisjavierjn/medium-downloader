@@ -137,3 +137,54 @@ test('reports code lines hidden in a rendered file and leaves oversized code lin
     assert.deepEqual(collectResources(oversized), []);
   } finally { dom.window.close(); }
 });
+
+const notebookRaw = gistURL + '/raw/' + 'c'.repeat(40) + '/example.ipynb';
+const notebookViewer = 'https://notebooks.githubusercontent.com/view/ipynb';
+function notebookFile(src = notebookViewer, attributes = '') {
+  return `<div class="gist-file"><div class="gist-data"><iframe src="${src}" ${attributes}></iframe></div>
+    <div class="gist-meta"><a href="${notebookRaw}">view raw</a><a href="${gistURL}#file-example-ipynb">example.ipynb</a></div></div>`;
+}
+
+test('keeps embedded notebooks named and linked without downloads, host permissions or export warnings', async () => {
+  for (const viewerContent of [notebookFile(), notebookFile(notebookViewer, 'hidden'),
+    notebookFile().replace(/<iframe[^>]+><\/iframe>/, ''),
+    notebookFile('https://unrelated.example/view/ipynb')]) {
+    const dom = page(`<section>${before}${frame()}<p class="pw-post-body-paragraph"><a href="${notebookRaw}">Ordinary notebook link</a></p>${after}</section>`);
+    loadGist(dom.window.document.querySelector('iframe')!, viewerContent);
+    try {
+      const article = extractMediumArticle();
+      const resources = collectResources(article);
+      assert.deepEqual(article.warnings, []);
+      assert.deepEqual(resources, []);
+      assert.deepEqual(resourceOrigins(resources), []);
+      let requested = false;
+      const result = await downloadResources(resources, () => {}, (async () => {
+        requested = true; throw new Error('Notebook must remain linked');
+      }) as typeof fetch);
+      assert.equal(requested, false);
+      const files = unzipSync(makePackage(article, result.files, result.paths, result.warnings));
+      assert.deepEqual(Object.keys(files), ['article.md']);
+      const md = strFromU8(files['article.md']);
+      assert.ok(md.includes(`[example.ipynb](${gistURL}#file-example-ipynb)`));
+      assert.ok(md.includes(`[Ordinary notebook link](${notebookRaw})`));
+      assert.ok(md.indexOf('le juicy part') < md.indexOf('[example.ipynb]'));
+      assert.ok(md.indexOf('[example.ipynb]') < md.indexOf('### Code Comments'));
+    } finally { dom.window.close(); }
+  }
+});
+
+test('uses the raw notebook link only as an external fallback and still reports unknown viewers', () => {
+  const dom = page();
+  const doc = loadGist(dom.window.document.querySelector('iframe')!, notebookFile());
+  doc.querySelector('.gist-meta a:last-child')!.remove();
+  try {
+    const article = extractMediumArticle();
+    assert.ok(toMarkdown(article).includes(`[example.ipynb](${notebookRaw})`));
+    assert.deepEqual(collectResources(article), []);
+    assert.deepEqual(article.warnings, []);
+    loadGist(dom.window.document.querySelector('iframe')!, notebookFile().replaceAll('/example.ipynb', '/example.txt'));
+    const unknown = extractMediumArticle();
+    assert.ok(unknown.warnings.some(w => w.includes('viewer could not be read')));
+    assert.deepEqual(collectResources(unknown), []);
+  } finally { dom.window.close(); }
+});

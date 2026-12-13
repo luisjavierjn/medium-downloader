@@ -20,6 +20,7 @@ La primera entrega será una versión local instalable manualmente en Chrome, co
 - Excluir navegación, recomendaciones, publicidad y otros elementos ajenos al artículo.
 - Incluir siempre las imágenes utilizadas por el artículo y sustituir sus URLs por rutas relativas a los archivos locales. No ofrecer una opción para omitirlas; los fallos de descarga deben comunicarse.
 - Incluir las imágenes y los archivos de texto o código efectivamente mostrados dentro del artículo, sin ofrecer una opción para omitirlos. No descargar un archivo por aparecer únicamente como enlace, aunque su URL termine en `.txt`, `.csv`, `.json`, `.ipynb` o una extensión de código fuente.
+- Por petición expresa del propietario, los notebooks `.ipynb` incrustados como GitHub Gist deben conservar su nombre y enlace original, sin descargar el archivo ni solicitar permisos para su host. Esta decisión no afecta a los bloques de código visibles del Gist que sí se incorporan al Markdown.
 - Mantener el nombre o texto de cada enlace y su destino original como enlace clicable. Las tarjetas de previsualización y los enlaces dentro de pies, listas, citas o tablas tampoco autorizan la descarga del destino.
 - Informar de contenido incompleto, recursos inaccesibles y formatos no compatibles sin presentar una exportación parcial como completa.
 - Descargar siempre un ZIP con el Markdown y los recursos disponibles, incluso cuando el artículo solo contenga texto.

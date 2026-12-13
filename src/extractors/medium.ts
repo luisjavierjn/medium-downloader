@@ -267,9 +267,8 @@ export function extractMediumArticle(): Article {
     for (const file of Array.from(doc.querySelectorAll('.gist .gist-file')).filter(visible)) {
       const allRows = Array.from(file.querySelectorAll('.blob-code'));
       const rows = allRows.filter(visible);
-      if (!rows.length) continue;
       if (rows.length !== allRows.length) warnings.add('Hidden lines were omitted from an embedded code file. Check its original link.');
-      const links = Array.from(file.querySelectorAll<HTMLAnchorElement>('.gist-meta a[href]')).flatMap(anchor => {
+      const links = Array.from(file.querySelectorAll<HTMLAnchorElement>('.gist-meta a[href]')).filter(visible).flatMap(anchor => {
         try {
           const u = new URL(anchor.href);
           if (u.protocol !== 'https:' || u.username || u.password || u.port || u.hostname !== 'gist.github.com' ||
@@ -281,6 +280,13 @@ export function extractMediumArticle(): Article {
       const original = links.find(link => link.url.hash.startsWith('#file-')) || raw;
       let filename: string | undefined;
       try { filename = raw ? decodeURIComponent(raw.url.pathname.split('/').pop() || '') : original?.anchor.textContent?.trim(); } catch { /* omit unknown language */ }
+      if (!rows.length) {
+        // A notebook viewer remains an external link by the owner's choice,
+        // even when its cross-origin rendering has not loaded successfully.
+        if (!original || !filename?.toLowerCase().endsWith('.ipynb')) continue;
+        blocks.push({ type: 'embed', url: original.url.href, description: filename, displayed: false });
+        continue;
+      }
       if (rows.length > 20_000) {
         warnings.add('An embedded code file exceeds the 20,000-line extraction limit. Check its original link.');
       } else {
