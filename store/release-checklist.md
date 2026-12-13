@@ -18,12 +18,27 @@ Estado: versión **0.1.1 enviada**, con último estado confirmado **Revisión pe
 
 La versión local anterior se probó en Chrome con tres artículos reales. La 0.1.2 añade identificación por señales de Medium en dominios personalizados y conserva el acceso temporal a la pestaña activa, sin nuevos permisos permanentes. Las pruebas automáticas y la compilación no sustituyen una última comprobación del paquete exacto a enviar.
 
-1. Ejecuta `npm ci` si necesitas instalar dependencias y después `npm run release`.
+1. Genera el ZIP siguiendo las instrucciones de abajo. Usa `npm run release` si también necesitas regenerar los materiales de publicación.
 2. En `chrome://extensions`, recarga la extensión descomprimida desde `dist/chrome` y confirma la versión 0.1.2.
 3. Exporta un artículo accesible con imágenes y código, tanto en medium.com como en una publicación de dominio personalizado reconocida. Comprueba también que una página ajena a Medium es rechazada. Comprueba el ZIP, encabezados numerados, imágenes y enlaces normales. Prueba los enlaces Privacy, Contact y Support this project.
 4. Comprueba lectura en tus aplicaciones. VS Code ya se revisó con la versión local anterior; Obsidian y la vista de GitHub siguen pendientes de comprobación directa. No publiques artículos ajenos para hacer la prueba; usa contenido propio o sintético.
 
 Las acciones de cuenta, verificación de correo y envío siguen a cargo del propietario. Cualquier inspección de la sesión de Chrome debe limitarse al artículo expresamente autorizado.
+
+### Generar solo el ZIP de la extensión
+
+Desde la carpeta del proyecto, ejecuta:
+
+```sh
+npm ci
+npm run check
+```
+
+`npm ci` instala las dependencias del archivo de bloqueo. `npm run check` comprueba los tipos, ejecuta las pruebas y compila. Si termina correctamente, genera `dist/medium-downloader-chrome.zip`, el archivo que debes subir al elemento existente en Chrome Web Store, sin descomprimirlo ni volver a comprimirlo. También actualiza `dist/chrome/` para la comprobación local. Estos comandos no generan los materiales gráficos ni publican la extensión.
+
+Antes de compilar, comprueba que la versión de `package.json` sea superior a la ya subida a la tienda. Si necesitas cambiarla, actualiza también `package-lock.json` con `npm install --package-lock-only` antes de ejecutar los comandos anteriores.
+
+Para preparar además las imágenes, el ZIP de fuentes, el kit de publicación y las sumas de comprobación, ejecuta `npm run release` después de `npm ci`.
 
 El ZIP original 0.1.1 está conservado localmente en `artifacts/releases/0.1.1/medium-downloader-chrome-v0.1.1-cws-submitted.zip`, con su suma SHA-256. No reemplazar ese artefacto con una compilación 0.1.2.
 

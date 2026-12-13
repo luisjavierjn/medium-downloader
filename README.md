@@ -84,6 +84,17 @@ Read the [privacy policy](docs/privacy.html). Public support: [ciudadtecnologica
 
 ## Prepare a store release
 
+To generate just the extension ZIP for a store update, run these commands from the project directory:
+
+```sh
+npm ci
+npm run check
+```
+
+After the checks and build succeed, upload `dist/medium-downloader-chrome.zip` to the existing store item. This workflow also updates `dist/chrome/` for local testing. It does not generate store graphics or publish anything. Before building, ensure the version in `package.json` is higher than the version already uploaded to the store; if you change it, also update `package-lock.json` with `npm install --package-lock-only`.
+
+To also regenerate store graphics, source archives and the publication kit, install dependencies with `npm ci` and then run:
+
 ```sh
 npm run release
 ```
