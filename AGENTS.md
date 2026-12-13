@@ -2,7 +2,7 @@
 
 ## Propósito del proyecto
 
-Crear una extensión de navegador que permita descargar un artículo de `medium.com` como Markdown, junto con sus imágenes y los archivos de texto mostrados dentro del artículo que sean necesarios para leerlo sin conexión. Los archivos que solo aparezcan como enlaces conservarán su nombre y destino, sin descargarse.
+Crear una extensión de navegador que permita descargar un artículo de Medium como Markdown, junto con sus imágenes y los archivos de texto mostrados dentro del artículo que sean necesarios para leerlo sin conexión. Los archivos que solo aparezcan como enlaces conservarán su nombre y destino, sin descargarse.
 
 El primer destino es Google Chrome. La arquitectura debe permitir adaptar la extensión a Microsoft Edge y Mozilla Firefox sin reescribir la extracción ni la conversión del contenido.
 
@@ -13,7 +13,7 @@ La primera entrega será una versión local instalable manualmente en Chrome, co
 ## Alcance funcional
 
 - Exportar el artículo que el usuario tiene abierto mediante una acción explícita en la extensión.
-- Limitar la primera versión a artículos alojados en `medium.com` y sus subdominios de artículos, necesarios para redirecciones como `medium.com/@mykidong/...` a `mykidong.medium.com/...`. Los dominios personalizados externos de publicaciones de Medium quedan fuera de esta versión; los recursos del artículo sí pueden proceder de otros dominios.
+- Admitir artículos en `medium.com`, sus subdominios y dominios propios de publicaciones de Medium identificados mediante señales de la página. Desde la versión 0.1.2, por petición expresa del propietario, no limitar la detección al hostname: exigir estructura visible de artículo y señales concordantes de la plataforma, con ID de artículo. Las páginas ajenas a Medium deben rechazarse.
 - Extraer título, autor, fecha y URL original cuando estén disponibles, además del cuerpo del artículo.
 - Conservar encabezados, párrafos, listas, citas, enlaces, énfasis, separadores y bloques de código con su lenguaje cuando pueda identificarse.
 - Conservar pies de imagen y texto alternativo cuando existan.
@@ -64,7 +64,8 @@ Separar responsabilidades y mantener las dependencias dirigidas hacia un núcleo
 - Normalizar los tipos internos según su contexto: `H3` puede representar el título y varios fragmentos `PRE` pueden pertenecer a un único bloque de código. No convertir los tipos con sustituciones literales sin reconciliarlos con el documento.
 - Preferir la semántica y la estructura del documento a clases CSS generadas o selectores frágiles.
 - Encapsular los selectores y las particularidades de Medium para poder actualizarlos sin cambiar el resto del sistema.
-- No implementar soporte para dominios personalizados ni pedir permisos para ellos en la primera versión.
+- Reconocer dominios personalizados mediante señales combinadas del DOM, metadatos de Medium, enlaces de la app y/o datos concordantes del artículo. La presencia aislada de Apollo o una imagen de Medium no basta. Usar `activeTab` para inspeccionar la pestaña invocada, sin añadir permisos permanentes para todos los sitios. No convertir estas señales de compatibilidad en una garantía de autenticidad del servidor.
+- Ignorar datos estructurados de otro artículo y URLs canónicas que no correspondan al ID actual. Resolver los enlaces relativos respecto a la página abierta, aunque la URL de atribución canónica use otro dominio de Medium.
 - Resolver URLs relativas respecto al documento original y tratar imágenes con carga diferida y variantes de resolución.
 - Escapar correctamente Markdown y conservar los caracteres Unicode y el código sin alteraciones innecesarias.
 - No inventar metadatos ni contenido ausente. Conservar la atribución y el enlace a la fuente.
@@ -118,6 +119,7 @@ El propietario ha seleccionado estos artículos como casos de aceptación:
 
 - https://medium.com/@mykidong/howto-grpc-java-client-side-load-balancing-using-consul-8f729668d3f8
 - https://medium.com/food-for-ai/15-advanced-bar-chart-techniques-built-with-ai-aa756610a6be
+- https://python.plainenglish.io/how-to-write-a-book-in-markdown-a-complete-guide-for-everyone-be02c6fa90e7 (dominio personalizado autorizado como caso de la versión 0.1.2).
 
 Al validar la versión local, abrir cada artículo con el acceso disponible en la sesión del usuario, exportarlo y comparar el resultado con el contenido visible. Comprobar orden y fidelidad del texto, bloques de código, imágenes, enlaces y adjuntos cuando existan; verificar la lectura del ZIP extraído en Obsidian, GitHub y VS Code. Registrar recursos fallidos o contenido inaccesible sin eludir restricciones. Estas URLs son referencias de validación, no evidencia de compatibilidad ya comprobada ni autorización para incorporar los artículos completos al repositorio.
 

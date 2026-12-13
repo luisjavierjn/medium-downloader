@@ -1,6 +1,6 @@
 # Publicación en Chrome Web Store
 
-Estado: kit preparado localmente y [repositorio público confirmado](https://github.com/luisjavierjn/medium-downloader), con rama principal `master`. No se ha enviado la extensión a revisión. Contacto público confirmado: ciudadtecnologica@yahoo.com. Titular: luisjavierjn. Ko-fi: https://ko-fi.com/luisjavierjn.
+Estado: versión **0.1.1 enviada**, con último estado confirmado **Revisión pendiente**, y actualización **0.1.2 preparada localmente, todavía sin enviar**. [Repositorio público](https://github.com/luisjavierjn/medium-downloader), con rama principal `master`. El tag `v0.1.1-cws-submitted` conserva la referencia del código enviado. Contacto público confirmado: ciudadtecnologica@yahoo.com. Titular: luisjavierjn. Ko-fi: https://ko-fi.com/luisjavierjn.
 
 ## Archivos
 
@@ -16,14 +16,16 @@ Estado: kit preparado localmente y [repositorio público confirmado](https://git
 
 ## 1. Comprobación local del propietario
 
-La versión anterior se probó en Chrome con tres artículos reales. Esta preparación añade enlaces a privacidad/contacto y limita recursos a HTTPS. Las pruebas automáticas y la compilación no sustituyen una última comprobación del paquete exacto a enviar.
+La versión local anterior se probó en Chrome con tres artículos reales. La 0.1.2 añade identificación por señales de Medium en dominios personalizados y conserva el acceso temporal a la pestaña activa, sin nuevos permisos permanentes. Las pruebas automáticas y la compilación no sustituyen una última comprobación del paquete exacto a enviar.
 
 1. Ejecuta `npm ci` si necesitas instalar dependencias y después `npm run release`.
-2. En `chrome://extensions`, recarga la extensión descomprimida desde `dist/chrome` y confirma la versión 0.1.1.
-3. Exporta un artículo accesible con imágenes y código. Comprueba el ZIP, encabezados numerados, imágenes y enlaces normales. Prueba los enlaces Privacy, Contact y Support this project.
+2. En `chrome://extensions`, recarga la extensión descomprimida desde `dist/chrome` y confirma la versión 0.1.2.
+3. Exporta un artículo accesible con imágenes y código, tanto en medium.com como en una publicación de dominio personalizado reconocida. Comprueba también que una página ajena a Medium es rechazada. Comprueba el ZIP, encabezados numerados, imágenes y enlaces normales. Prueba los enlaces Privacy, Contact y Support this project.
 4. Comprueba lectura en tus aplicaciones. VS Code ya se revisó con la versión local anterior; Obsidian y la vista de GitHub siguen pendientes de comprobación directa. No publiques artículos ajenos para hacer la prueba; usa contenido propio o sintético.
 
-El asistente no manipulará tu Chrome ni tus cuentas para estos pasos.
+Las acciones de cuenta, verificación de correo y envío siguen a cargo del propietario. Cualquier inspección de la sesión de Chrome debe limitarse al artículo expresamente autorizado.
+
+El ZIP original 0.1.1 está conservado localmente en `artifacts/releases/0.1.1/medium-downloader-chrome-v0.1.1-cws-submitted.zip`, con su suma SHA-256. No reemplazar ese artefacto con una compilación 0.1.2.
 
 ## 2. Publicar código y política de privacidad
 
@@ -36,7 +38,7 @@ En el repositorio, ve a **Settings → Pages → Deploy from a branch → master
 - https://luisjavierjn.github.io/medium-downloader/
 - https://luisjavierjn.github.io/medium-downloader/privacy.html
 
-Son **URLs previstas**, no enlaces ya publicados. La URL de privacidad devolvió HTTP 404 al comprobarla el 10 de diciembre de 2026. No las pegues como enlaces operativos en la tienda hasta comprobarlas. Puedes alojar docs/ en otro servicio HTTPS y usar sus URLs reales. La política no necesita estar dentro de Chrome para poder leerse.
+Las dos URLs se comprobaron con HTTP 200 tras la configuración de Pages. Los cambios locales deben subirse a master para que la política y el soporte públicos reflejen la nueva versión antes de su envío. Puedes alojar docs/ en otro servicio HTTPS y usar sus URLs reales. La política no necesita estar dentro de Chrome para poder leerse.
 
 ## 3. Cuenta del desarrollador — a tu cargo
 
@@ -46,7 +48,7 @@ Si el panel solicita declaraciones adicionales sobre tu condición de comerciant
 
 ## 4. Crear ficha y enviar
 
-1. **New item**: sube `dist/medium-downloader-chrome.zip`.
+1. Para la **actualización 0.1.2**, usa el elemento ya creado y sube `dist/medium-downloader-chrome.zip` desde **Paquete** cuando decidas enviar la actualización. Si la revisión de 0.1.1 sigue pendiente, consulta el estado y las opciones actuales del panel antes de reemplazar ese envío. No crees un segundo elemento para una actualización.
 2. Copia los campos de `store/listing.md`, idioma inglés y categoría de productividad adecuada a las opciones disponibles.
 3. Añade `icon-128.png` y las dos capturas de 1280 × 800. La promoción de 440 × 280 es opcional.
 4. Añade la URL pública y comprobada de privacidad y la de soporte. Usa ciudadtecnologica@yahoo.com como contacto de soporte donde corresponda.

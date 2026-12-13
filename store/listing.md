@@ -1,6 +1,6 @@
 # Chrome Web Store listing — English
 
-Copy the field contents below into the developer dashboard. The public source repository is confirmed. The homepage, support and privacy URLs remain planned and must be published and checked before submission.
+Copy the field contents below into the developer dashboard. Draft for version 0.1.2, not yet submitted. Version 0.1.1 was submitted on December 10, 2026 and was pending review at the last confirmation. Repository, homepage and privacy pages have been confirmed public.
 
 ## Name (from manifest)
 
@@ -12,7 +12,7 @@ Save a Medium article as a Markdown ZIP with images and displayed files. Keep or
 
 ## Language and category
 
-English. Suggested category: Productivity; choose the appropriate productivity category offered by the dashboard.
+English. Category used for the initial submission: Productivity → Tools.
 
 ## Detailed description
 
@@ -30,7 +30,7 @@ Click the extension icon on a Medium article, then choose Download ZIP. Extract 
 
 Your article is converted locally on your device. There are no extension accounts, analytics or remote conversion servers. The extension requests article resources from their original hosts, and may ask you for access to an additional resource host. It does not send article text to the developer.
 
-Supports articles on medium.com and its Medium subdomains. Open the full article using your normal Medium access before exporting. This extension does not unlock paid articles or bypass access restrictions. Custom publication domains outside medium.com are not supported. Some embeds, unsupported image formats and resources requiring separate authentication remain online links. Resource downloads use HTTPS only.
+Supports articles on medium.com, its Medium subdomains and recognized Medium publications on custom HTTPS domains. Open the full article using your normal Medium access before exporting. This extension does not unlock paid articles or bypass access restrictions. Custom domains are recognized using visible Medium article structure and matching platform signals; unrelated pages or pages without sufficient signals are rejected. Some embeds, unsupported image formats and resources requiring separate authentication remain online links. Resource downloads use HTTPS only.
 
 Free, open source and MIT licensed. Donations are optional and do not unlock features.
 
@@ -45,12 +45,12 @@ https://github.com/luisjavierjn/medium-downloader
 
 Confirmed public on December 10, 2026. Default branch: master.
 
-## Homepage and privacy URLs — planned, not yet published
+## Homepage and privacy URLs
 
 - Homepage / support: https://luisjavierjn.github.io/medium-downloader/
 - Privacy: https://luisjavierjn.github.io/medium-downloader/privacy.html
 
-The privacy URL returned HTTP 404 on December 10, 2026. Do not submit the Pages URLs until the site is deployed and accessible without signing in.
+Both Pages URLs were confirmed online with HTTP 200 after the owner enabled Pages on master /docs. Local documentation changes must still be pushed to update the public site.
 
 ## Graphics
 

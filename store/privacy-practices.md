@@ -1,6 +1,6 @@
 # Privacy practices — copy for the developer dashboard
 
-The public policy must be online before submission. The packaged policy is `privacy.html`; the source is `docs/privacy.html`. Public support contact: ciudadtecnologica@yahoo.com.
+Draft for version 0.1.2; no additional permissions were added for custom publication domains. The public policy must match this version before submission. The packaged policy is `privacy.html`; the source is `docs/privacy.html`. Public support contact: ciudadtecnologica@yahoo.com.
 
 ## Single purpose
 
@@ -10,8 +10,8 @@ Convert the Medium article explicitly selected by the user into a local ZIP cont
 
 | Permission | English text to paste |
 | --- | --- |
-| activeTab | Grants temporary access to the tab the user invokes the extension on, to read the selected Medium article URL and content. No background monitoring of tabs or browsing history. |
-| scripting | Runs the packaged article extractor on that selected Medium tab. Reads the rendered article and selected metadata from existing page state to preserve article structure. It does not execute downloaded scripts. |
+| activeTab | Grants temporary access to the HTTPS tab explicitly selected by the user. Checks article structure and Medium platform signals, including on custom publication domains, and extracts article content only after identification. No background monitoring of tabs or browsing history. |
+| scripting | Runs the packaged detector and extractor on the selected tab. Confirms Medium using the page URL, visible article structure, metadata, app links and/or matching article state, then reads the rendered article. It does not execute downloaded scripts. |
 | downloads | Saves the generated ZIP locally and checks completion of this extension's own download identifiers. It does not enumerate unrelated downloads. |
 | storage | Stores the latest export title, progress, timestamps, outcome and warning messages in chrome.storage.session so the panel can recover progress after closing. Article bodies are held in memory, not persisted in extension storage. |
 | offscreen | Creates an extension offscreen document to download article resources, generate the ZIP and manage its temporary Blob URL while the popup is closed. |

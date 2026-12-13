@@ -1,6 +1,6 @@
 {
   "name": "medium-downloader",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
   "description": "Export a Medium article to an offline Markdown ZIP.",
   "license": "MIT",

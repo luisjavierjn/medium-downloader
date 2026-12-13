@@ -122,7 +122,7 @@ test('uses sibling context for semantic blocks without paragraph IDs in the DOM 
 test('marks accessible previews and rejects unsupported websites', () => {
   const state = { 'Post:123456abcdef': { content: { isLockedPreviewOnly: true, bodyModel: { paragraphs: [{ name: 'p', type: 'P' }] } } } };
   assert.ok(extract('<p id="p">Preview</p>', state).warnings.some(w => w.includes('preview')));
-  assert.throws(() => extract('<p>Body</p>', undefined, 'https://medium.com.evil.example/story'), /medium.com/);
+  assert.throws(() => extract('<p>Body</p>', undefined, 'https://medium.com.evil.example/story'), /identified as a Medium article/);
 });
 
 test('always makes a readable ZIP with safe YAML and no missing local references', () => {

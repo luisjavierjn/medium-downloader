@@ -16,7 +16,7 @@ The project builds an installable folder and a distribution ZIP. If you already 
 4. Pin **Medium Downloader** from Chrome's Extensions menu.
 5. Open an individual Medium article and click the extension icon.
 
-Chrome Web Store materials are prepared locally. The extension has not been submitted or approved. See the [publication checklist](store/release-checklist.md) for the remaining owner-operated steps.
+Version 0.1.1 was submitted to Chrome Web Store on December 10, 2026; its last confirmed status is pending review. Version 0.1.2 adds Medium custom-domain recognition and is a local update, not yet submitted. See the [publication checklist](store/release-checklist.md) for the remaining owner-operated steps.
 
 ## Export an article
 
@@ -25,7 +25,7 @@ Chrome Web Store materials are prepared locally. The extension has not been subm
 3. Click **Download ZIP**. Images and supported files displayed inside the article are included automatically. Named links remain clickable links to the original destinations. If Chrome asks for access to an additional displayed-resource host, allow it to include that resource.
 4. Extract the downloaded ZIP before opening `article.md`. Keep the `assets` folder beside it.
 
-Images are always attempted. Videos and interactive content become links with descriptions. When a resource fails, its original URL remains in the Markdown, the panel reports a partial export, and the ZIP includes `export-notes.txt`.
+Images are always attempted. Videos and interactive content become links with descriptions. Vimeo and YouTube players nested inside Medium media figures retain their original position, even when those figures have no paragraph ID. Vimeo, YouTube and native video/audio embeds are not added to resource downloads or used to request resource-host permissions. When a resource fails, its original URL remains in the Markdown, the panel reports a partial export, and the ZIP includes `export-notes.txt`.
 
 Permission requests and export startup are owned by the background process, so Chrome can close the popup while showing a permission prompt. After permission is granted, the export runs in an offscreen extension document and continues after the popup closes or the source tab navigates. Reopen the panel to check progress. Browser shutdown, extension reload, or termination can interrupt the job; retry from the article if this happens.
 
@@ -66,7 +66,7 @@ Articles are processed locally. There are no accounts for this extension, analyt
 
 | Permission | Purpose |
 | --- | --- |
-| `activeTab` | Read the story after you invoke the extension on that tab. |
+| `activeTab` | Inspect the explicitly selected HTTPS page for Medium signals, including custom publication domains, and read the story only after identification. |
 | `scripting` | Extract the rendered article and selected article metadata. |
 | `downloads` | Save the resulting ZIP through Chrome. |
 | `storage` | Retain export progress for the current browser session. Article contents are not stored here. |
@@ -76,7 +76,9 @@ Articles are processed locally. There are no accounts for this extension, analyt
 
 Resource downloads use HTTPS only. HTTP resources keep their original URL and generate an export note. Resource requests omit credentials and referrers. The extension does not read or export your cookies or authentication tokens. Files that require a separate authenticated resource request may fail and keep their original link.
 
-The extractor reads only rendered article content and selected fields for that article from Medium's page state when available. It does not call internal GraphQL endpoints, unlock paid stories or publish downloaded content.
+The extension checks the selected page for a story ID, visible article structure and Medium platform signals. Custom domains require Medium title/body markers plus matching app links or article state and platform metadata or the Medium client script. Medium metadata plus the client script also supports identification without Apollo or app links. These are compatibility signals, not proof of server authenticity. No additional permanent site access is requested.
+
+The extractor reads only rendered article content and selected fields for that article from Medium's page state when available. Conflicting article-state entries are ignored. Canonical URLs must identify the same story; relative links always resolve against the page actually opened. It does not call internal GraphQL endpoints, unlock paid stories or publish downloaded content.
 
 Read the [privacy policy](docs/privacy.html). Public support: [ciudadtecnologica@yahoo.com](mailto:ciudadtecnologica@yahoo.com). The bundled panel also links to privacy and contact.
 
@@ -88,14 +90,15 @@ npm run release
 
 This runs the checks, builds the extension, generates store graphics with an isolated headless Chrome profile, and packages the source and publication kit. It requires a local Chrome/Chromium executable (`google-chrome` by default; override `STORE_SCREENSHOT_BROWSER` if needed). It does not access an existing browser session or publish anything.
 
-Upload only `dist/medium-downloader-chrome.zip` as the extension. The separate `dist/medium-downloader-publication-kit.zip` contains listing copy, permission disclosures, privacy/support pages and graphics. `dist/medium-downloader-source.zip` contains allowlisted project sources for the public repository. `dist/SHA256SUMS.txt` records package checksums. The public repository is [luisjavierjn/medium-downloader](https://github.com/luisjavierjn/medium-downloader), with `master` as its default branch. The planned GitHub Pages privacy URL returned HTTP 404 when checked on December 10, 2026. Publish the public pages from `master` → `/docs` and verify the resulting URLs before store submission. Follow the [publication checklist](store/release-checklist.md).
+Upload only `dist/medium-downloader-chrome.zip` as the extension. The separate `dist/medium-downloader-publication-kit.zip` contains listing copy, permission disclosures, privacy/support pages and graphics. `dist/medium-downloader-source.zip` contains allowlisted project sources for the public repository. `dist/SHA256SUMS.txt` records package checksums. The public repository is [luisjavierjn/medium-downloader](https://github.com/luisjavierjn/medium-downloader), with `master` as its default branch. The [support site](https://luisjavierjn.github.io/medium-downloader/) and [public privacy policy](https://luisjavierjn.github.io/medium-downloader/privacy.html) were confirmed online during the initial submission. The latest local documentation still needs to be pushed to update that site. Follow the [publication checklist](store/release-checklist.md).
 
 ## Limits of this version
 
-- Supports `medium.com` and Medium article subdomains. External custom publication domains are excluded.
+- Supports individual articles on `medium.com`, its subdomains and recognized Medium publications on custom HTTPS domains. Other websites, non-HTTPS pages and custom pages lacking sufficient Medium signals are rejected.
 - Maximum 200 resources, 20 MiB per file, 128 MiB of downloaded resources per export, three concurrent resource requests and 20 seconds per request.
 - Selects an available image variant up to 2400 pixels wide when present. PNG, JPEG, GIF, WebP and AVIF are accepted after checking file signatures; SVG and other formats are reported as unsupported.
 - Ordinary links, including `.txt`, `.json`, `.csv`, source code, GitHub and Colab links, keep their names and original destinations. They are never downloaded or used to request host permissions. Links in captions, lists, quotes, tables and preview cards follow the same rule.
+- GitHub Gist code rendered in an accessible same-origin Medium media iframe is preserved as fenced code, with indentation, blank lines, an inferred language when the displayed filename identifies it, and its original file link. Viewer line numbers and controls are excluded. Ordinary Gist links are never downloaded. An unavailable or cross-origin viewer remains linked with an export note; retry after loading the article if appropriate.
 - A supported text/source file actually displayed in an iframe can be included as an attachment. It must be UTF-8 text; recognized extensions include `.txt`, `.csv`, `.json`, `.py`, `.java`, `.ts` and `.proto`. Hidden frames are excluded. Code already visible in the article is preserved directly in the Markdown.
 - For a displayed file embed, GitHub file viewers and GitHub-backed Colab notebooks can be resolved to raw files on `raw.githubusercontent.com`. This does not apply to ordinary links. Downloaded notebooks are validated as notebook JSON; no code is executed. Failed downloads keep the original embed link and produce an export note.
 - Resource redirects are rejected in this version. Permission denial, inaccessible hosts, unsupported formats and redirects produce partial exports.
